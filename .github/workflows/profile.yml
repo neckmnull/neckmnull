@@ -1,4 +1,4 @@
-name: Take the vitals
+name: Refresh the profile
 
 on:
   schedule:
@@ -9,17 +9,17 @@ permissions:
   contents: write
 
 jobs:
-  vitals:
+  refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover scripts
-      - run: python3 scripts/vitals.py neckmnull --repo neckmnull/Lecturial-2 --out assets/vitals.svg
+      - run: python3 scripts/null_page.py neckmnull --out assets/profile.svg
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Commit if the reading changed
+      - name: Commit if the response changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/vitals.svg
-          git diff --cached --quiet || (git commit -m "Take the vitals" && git push)
+          git add assets/profile.svg
+          git diff --cached --quiet || (git commit -m "Refresh the profile" && git push)
